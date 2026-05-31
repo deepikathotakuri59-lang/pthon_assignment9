@@ -1,0 +1,123 @@
+inventory = {}
+categories = set()
+
+def add_product():
+    pid = input("Enter Product ID: ")
+    name = input("Enter Product Name: ")
+    category = input("Enter Category: ")
+    qty = int(input("Enter Quantity: "))
+    price = float(input("Enter Price: "))
+    supplier = input("Enter Supplier: ")
+
+    inventory[pid] = {
+        "name": name,
+        "category": category,
+        "qty": qty,
+        "price": price,
+        "supplier": supplier
+    }
+
+    categories.add(category)
+    print("Product Added Successfully!")
+
+def update_product():
+    pid = input("Enter Product ID: ")
+    if pid in inventory:
+        inventory[pid]["qty"] = int(input("New Quantity: "))
+        inventory[pid]["price"] = float(input("New Price: "))
+        print("Product Updated!")
+    else:
+        print("Product Not Found!")
+
+def search_product():
+    keyword = input("Enter Product ID or Name: ").lower()
+
+    for pid, product in inventory.items():
+        if pid.lower() == keyword or product["name"].lower() == keyword:
+            print(pid, product)
+            return
+
+    print("Product Not Found!")
+
+def display_inventory():
+    if not inventory:
+        print("Inventory Empty!")
+        return
+
+    print("\nInventory List")
+    print("-" * 60)
+
+    for pid, product in inventory.items():
+        print(f"ID: {pid}")
+        print(f"Name: {product['name']}")
+        print(f"Category: {product['category']}")
+        print(f"Quantity: {product['qty']}")
+        print(f"Price: ₹{product['price']}")
+        print(f"Supplier: {product['supplier']}")
+        print("-" * 60)
+
+def low_stock_alert():
+    print("\nLow Stock Products:")
+    for pid, product in inventory.items():
+        if product["qty"] < 5:
+            print(pid, product["name"], "- Qty:", product["qty"])
+
+def out_of_stock_alert():
+    print("\nOut of Stock Products:")
+    for pid, product in inventory.items():
+        if product["qty"] == 0:
+            print(pid, product["name"])
+
+def inventory_report():
+    total_items = sum(product["qty"] for product in inventory.values())
+    total_value = sum(product["qty"] * product["price"] for product in inventory.values())
+
+    print("\nInventory Report")
+    print("Total Items:", total_items)
+    print("Total Inventory Value: ₹", total_value)
+    print("Categories:", categories)
+
+def delete_product():
+    pid = input("Enter Product ID to Delete: ")
+
+    if pid in inventory:
+        del inventory[pid]
+        print("Product Deleted!")
+    else:
+        print("Product Not Found!")
+
+while True:
+    print("\n===== SMART INVENTORY MANAGEMENT SYSTEM =====")
+    print("1. Add Product")
+    print("2. Update Product")
+    print("3. Search Product")
+    print("4. Display Inventory")
+    print("5. Low Stock Alert")
+    print("6. Out of Stock Alert")
+    print("7. Inventory Report")
+    print("8. Delete Product")
+    print("9. Exit")
+
+    choice = input("Enter Choice: ")
+
+    if choice == "1":
+        add_product()
+    elif choice == "2":
+        update_product()
+    elif choice == "3":
+        search_product()
+    elif choice == "4":
+        display_inventory()
+    elif choice == "5":
+        low_stock_alert()
+    elif choice == "6":
+        out_of_stock_alert()
+    elif choice == "7":
+        inventory_report()
+    elif choice == "8":
+        delete_product()
+    elif choice == "9":
+        print("Thank You!")
+        break
+    else:
+        print("Invalid Choice!")
